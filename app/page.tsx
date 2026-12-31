@@ -2,6 +2,13 @@
 
 import { useState, useRef } from 'react';
 
+const VERNIZ_TRACKS = [
+  { title: 'Verniz', duration: '3:34' },
+  { title: 'Cortes', duration: '3:44' },
+  { title: 'Zolpidem', duration: '3:36' },
+  { title: 'Corpos', duration: '3:24' },
+];
+
 export default function PressKit() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -64,16 +71,16 @@ export default function PressKit() {
       <section className="section" style={{ justifyContent: 'space-between', paddingTop: '15vh' }}>
         <div style={{ textAlign: 'center' }}>
           <img 
-            src="/capa-zolpidem.jpg" 
-            className="cover-img" 
-            alt="Zolpidem" 
-            style={{ maxWidth: '500px', marginBottom: '5vh', boxShadow: '0 20px 60px rgba(247,37,133,0.3)', margin: '0 auto' }} 
+            src="/capa-verniz.jpg"
+            className="cover-img"
+            alt="Capa do EP Verniz"
+            style={{ maxWidth: '500px', marginBottom: '5vh', boxShadow: '0 20px 60px rgba(245,140,20,0.3)', margin: '0 auto' }}
           />
           <h1 style={{ fontSize: '6rem', lineHeight: 1, letterSpacing: '-2px', marginTop: '40px' }}>
             SEBASTIAN<br />E O FAROL
           </h1>
           <h2 style={{ color: 'var(--accent-magenta)', fontSize: '1.5rem', marginTop: '20px', letterSpacing: '4px' }}>
-            ZOLPIDEM / VERNIZ
+            VERNIZ • NOVO EP
           </h2>
         </div>
       </section>
@@ -89,7 +96,7 @@ export default function PressKit() {
             <p className="highlight-text" style={{ marginBottom: '40px' }}>Campo Mourão, PR • Desde 2018</p>
             <p style={{ color: '#fff' }}>Ao longo de sua trajetória, a banda percorreu diferentes territórios do rock alternativo, ampliando referências e experiências enquanto desenvolvia seu próprio repertório.</p>
             <p>Entre palco, composição e diferentes fases da formação, esse percurso gradualmente transformou influências diversas em uma linguagem autoral própria.</p>
-            <p>Zolpidem representa o capítulo mais recente dessa trajetória e antecede Verniz, o próximo EP. O novo trabalho nasce depois de anos explorando diferentes caminhos: não para apagar as fases anteriores, mas para mostrar como elas desembocam no presente.</p>
+            <p>Verniz, o novo EP, representa o capítulo mais recente dessa trajetória, aberto pelo single Zolpidem. O trabalho nasce depois de anos explorando diferentes caminhos: não para apagar as fases anteriores, mas para mostrar como elas desembocam no presente.</p>
           </div>
         </div>
       </section>
@@ -118,7 +125,7 @@ export default function PressKit() {
 
       {/* TRANSIÇÃO DISCOGRAFIA */}
       <section className="section" style={{ minHeight: '40vh', textAlign: 'center', backgroundColor: 'var(--bg-lighter)', alignItems: 'center' }}>
-        <h2 style={{ fontSize: '3rem', color: '#fff', letterSpacing: '2px' }}>QUATRO CAPAS. DIFERENTES FASES.</h2>
+        <h2 style={{ fontSize: '3rem', color: '#fff', letterSpacing: '2px' }}>CINCO CAPAS. DIFERENTES FASES.</h2>
         <h2 style={{ fontSize: '3rem', color: 'var(--accent-magenta)', letterSpacing: '2px' }}>UMA TRAJETÓRIA AUTORAL.</h2>
       </section>
 
@@ -174,7 +181,7 @@ export default function PressKit() {
             <img src="/capa-zolpidem.jpg" className="cover-img" alt="Zolpidem" style={{ boxShadow: '0 20px 60px rgba(247,37,133,0.15)' }} />
           </div>
           <div className="col">
-            <p className="highlight-text" style={{ color: 'var(--accent-magenta)' }}>Novo Single</p>
+            <p className="highlight-text" style={{ color: 'var(--accent-magenta)' }}>Single</p>
             <h3 style={{ fontSize: '4.5rem', lineHeight: 1, marginBottom: '20px', color: '#fff' }}>ZOLPIDEM</h3>
             <p style={{ color: '#fff', fontSize: '1.4rem' }}>Ansiedade, insônia e fuga.</p>
             <p>Um mergulho noturno, saturado e íntimo. A imagem do single troca a ilustração dos trabalhos anteriores por uma fotografia direta — uma ruptura visual e estética que abre as portas para a próxima fase da banda.</p>
@@ -183,13 +190,39 @@ export default function PressKit() {
       </section>
 
       {/* 08. VERNIZ */}
-      <section className="section" style={{ textAlign: 'center', alignItems: 'center', backgroundColor: 'var(--bg-lighter)' }}>
-        <p className="highlight-text" style={{ marginBottom: '10px' }}>O Próximo Capítulo</p>
-        <h1 style={{ fontSize: '8rem', letterSpacing: '12px', marginBottom: '30px', color: '#fff' }}>VERNIZ</h1>
-        <div style={{ maxWidth: '700px' }}>
-          <p style={{ color: 'var(--accent-magenta)', fontWeight: 600, fontSize: '1.5rem', marginBottom: '25px' }}>Zolpidem foi apenas o primeiro sinal.</p>
-          <p style={{ fontSize: '1.3rem' }}>Verniz aprofunda a densidade sonora da banda. O novo EP traz mais peso, equilibrando texturas ruidosas.</p>
+      <section className="section" style={{ backgroundColor: 'var(--bg-lighter)' }}>
+        <div className="row">
+          <div className="col" style={{ textAlign: 'center' }}>
+            <img src="/capa-verniz.jpg" className="cover-img" alt="Capa do EP Verniz" style={{ boxShadow: '0 20px 60px rgba(245,140,20,0.2)' }} />
+          </div>
+          <div className="col">
+            <p className="highlight-text" style={{ marginBottom: '10px' }}>Novo EP • 28 de dezembro de 2026</p>
+            <h1 style={{ fontSize: '6rem', lineHeight: 1.1, letterSpacing: '6px', marginBottom: '20px', color: '#fff' }}>VERNIZ</h1>
+            <p style={{ color: 'var(--accent-magenta)', fontWeight: 600, fontSize: '1.4rem' }}>Zolpidem foi apenas o primeiro sinal.</p>
+            <p>Verniz aprofunda a densidade sonora da banda. O novo EP traz mais peso, equilibrando texturas ruidosas.</p>
+            <ol style={{ listStyle: 'none' }}>
+              {VERNIZ_TRACKS.map((track, index) => (
+                <li
+                  key={track.title}
+                  style={{ display: 'flex', gap: '16px', padding: '12px 0', borderBottom: '1px solid #333', textAlign: 'left' }}
+                >
+                  <span style={{ color: 'var(--accent-magenta)' }}>{index + 1}</span>
+                  <span style={{ flex: 1, color: '#fff' }}>{track.title}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>{track.duration}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
+        <iframe
+          src="https://open.spotify.com/embed/album/5CYWEtT8qikI3hjfYueoqX"
+          title="Ouça o EP Verniz no Spotify"
+          width="100%"
+          height="352"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          style={{ border: 0, borderRadius: '12px', marginTop: '8vh' }}
+        />
       </section>
 
       {/* 09. AO VIVO */}
