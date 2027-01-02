@@ -36,7 +36,7 @@ export default function PressKit() {
       </svg>
 
       {/* Áudio de Fundo Global */}
-      <audio ref={audioRef} src="/trilha.mp3" loop />
+      <audio ref={audioRef} src="/verniz.mp3" loop />
 
       {/* Botão Flutuante de Áudio: a janela acende quando a música toca */}
       <button type="button" className="btn btn-audio" onClick={toggleAudio} aria-pressed={isPlaying}>
@@ -44,7 +44,7 @@ export default function PressKit() {
           <path className="glass" d="M5 30V14a10 10 0 0 1 20 0v16z" />
           <path d="M5 30V14a10 10 0 0 1 20 0v16M15 4v26M5 14h20M5 22h20M2 31.5h26" fill="none" stroke="#1b1a10" strokeWidth="2.6" strokeLinecap="round" />
         </svg>
-        {isPlaying ? 'Som ligado' : 'Ouvir trilha'}
+        {isPlaying ? 'Som ligado' : 'Ouvir Verniz'}
       </button>
 
       {/* 01. CAPA HERO */}
