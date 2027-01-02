@@ -271,14 +271,13 @@ p {
 .live-cover img { position: absolute; inset: 0; height: 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .live-cover img { animation: 12s linear infinite both; }
-  .live-cover .lit { animation-name: cover-lit; }
-  .live-cover .wall { animation-name: cover-wall; }
-  .live-cover .ink-title { animation-name: draw-title; }
-  .live-cover .ink-left { animation-name: draw-left; }
-  .live-cover .ink-bottom { animation-name: draw-bottom; }
-  .live-cover .ink-name { animation-name: draw-name; }
-  .live-cover .ink-right { animation-name: draw-right; }
+  .live-cover .lit { animation: cover-lit 12s linear infinite both; }
+  .live-cover .wall { animation: cover-wall 12s linear infinite both; }
+  .live-cover .ink-title { animation: draw-title 12s linear infinite both; }
+  .live-cover .ink-left { animation: draw-left 12s linear infinite both; }
+  .live-cover .ink-bottom { animation: draw-bottom 12s linear infinite both; }
+  .live-cover .ink-name { animation: draw-name 12s linear infinite both; }
+  .live-cover .ink-right { animation: draw-right 12s linear infinite both; }
 }
 
 .ink-title { clip-path: inset(0 7.2% 81.5% 6.9%); }
