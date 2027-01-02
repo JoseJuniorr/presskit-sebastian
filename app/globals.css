@@ -1,12 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Walter+Turncoat&display=swap');
 
+/* Paleta tirada da capa do EP Verniz */
 :root {
-  --bg-dark: #0a0a0c;
-  --bg-lighter: #121215;
-  --text-main: #f0f0f2;
-  --text-muted: #888888;
-  --accent-purple: #3a0ca3;
-  --accent-magenta: #f72585;
+  --ink: #1b1a10;      /* contorno da janela */
+  --bg-dark: #171a10;
+  --bg-lighter: #22271a;
+  --olive: #575b3a;    /* parede */
+  --chalk: #e6ccae;    /* letra e moldura de giz */
+  --lamp: #f59a23;     /* luz da janela */
+  --lamp-deep: #d9660f;
+  --wood: #5c4a3a;     /* parapeito */
+  --text-main: #f6ead6;
+  --text-body: #dcd5c0;
+  --text-muted: #a9a88c;
+  --hand: 'Walter Turncoat', 'Segoe Print', cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .05 0 0 0 -9 4.1'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)' opacity='.45'/%3E%3C/svg%3E");
 }
 
 * {
@@ -23,12 +31,44 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
-  font-family: 'Oswald', sans-serif;
-  text-transform: uppercase;
+/* A fonte já desenha as minúsculas como versaletes, igual à capa */
+h1, h2, h3 {
+  font-family: var(--hand);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--chalk);
+  text-wrap: balance;
 }
 
-/* Estrutura Editorial Web */
+h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 20px; }
+
+p {
+  line-height: 1.7;
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-bottom: 25px;
+  color: var(--text-body);
+}
+
+.lead { color: var(--text-main); font-weight: 400; }
+
+.highlight-text {
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--lamp);
+}
+
+/* Letra de desenho: preenchida, com contorno de nanquim e sombra dura */
+.toon {
+  color: var(--lamp);
+  -webkit-text-stroke: 10px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 6px 0 var(--ink);
+}
+
+/* Estrutura */
 .section {
   min-height: 100vh;
   width: 100%;
@@ -39,76 +79,253 @@ h1, h2, h3, h4 {
   position: relative;
 }
 
-.row {
-  display: flex;
-  gap: 5vw;
+.section-alt { background-color: var(--bg-lighter); }
+
+.section-wall {
+  background:
+    var(--grain),
+    radial-gradient(ellipse at 50% 45%, rgba(245, 154, 35, 0.28), transparent 60%),
+    var(--olive);
+}
+
+.section-wall p { color: var(--text-main); font-weight: 400; }
+.section-wall .highlight-text { color: var(--chalk); }
+
+.section-lamp {
+  min-height: 45vh;
   align-items: center;
+  text-align: center;
+  background: var(--lamp);
 }
 
-.row-reverse {
-  flex-direction: row-reverse;
-}
+.section-lamp h2 { color: var(--ink); }
 
-.col {
-  flex: 1;
-}
+/* Zolpidem mantém o roxo da própria capa */
+.section-zolpidem { background: radial-gradient(circle at center, #23083b 0%, var(--bg-dark) 80%); }
+.section-zolpidem .highlight-text { color: #ff8fc0; }
 
-p {
-  line-height: 1.7;
-  font-size: 1.25rem;
-  font-weight: 300;
-  margin-bottom: 25px;
-  color: #ccc;
-}
+.row { display: flex; gap: 6vw; align-items: center; }
+.row-reverse { flex-direction: row-reverse; }
+.col { flex: 1; min-width: 0; }
+.col-wide { flex: 1.2; }
 
-.highlight-text {
-  color: var(--accent-magenta);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 1rem;
-}
-
-/* Imagens */
-.img-fluid {
+/* Moldura de giz: duas linhas que passam do canto, como na capa */
+.sketch {
+  position: relative;
+  display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  max-width: 560px;
+  margin: 0 auto;
 }
 
-.cover-img {
-  width: 100%;
-  max-width: 600px;
-  aspect-ratio: 1/1;
-  object-fit: cover;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+.sketch-wide { max-width: none; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch-square img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+.sketch::before,
+.sketch::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  filter: url(#giz);
 }
+
+.sketch::before {
+  inset: -14px -22px;
+  border-block: 3px solid var(--chalk);
+}
+
+.sketch::after {
+  inset: -22px -14px;
+  border-inline: 3px solid var(--chalk);
+}
+
+/* Abertura */
+.hero { align-items: center; text-align: center; gap: 56px; }
+.hero .sketch { width: min(100%, 50vh); min-width: min(100%, 300px); }
+.hero h1 { font-size: clamp(2.7rem, 8vw, 6.5rem); }
+.hero h2 { margin-top: 14px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+
+.verniz-title { font-size: clamp(4rem, 9vw, 7.5rem); margin-bottom: 20px; }
+
+/* Formação: cada integrante em uma janela */
+.formation-title { text-align: center; margin-bottom: 6vh; }
 
 .formation-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2vw;
-  margin-top: 5vh;
+  gap: 5vw;
+  text-align: center;
 }
 
-.member-img {
+.formation-grid h3 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); margin: 28px 0 6px; }
+.formation-grid p { font-size: 1.05rem; margin: 0; color: var(--text-muted); }
+
+.window { position: relative; max-width: 380px; margin: 0 auto; }
+
+.window img {
+  display: block;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  filter: grayscale(20%) contrast(110%);
+  border: 9px solid var(--wood);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 37% 37% 0 0;
+  outline: 4px solid var(--ink);
+  box-shadow: 0 0 70px rgba(245, 154, 35, 0.28);
 }
+
+.window::after {
+  content: '';
+  position: absolute;
+  inset: auto -16px -16px;
+  height: 22px;
+  background: var(--wood);
+  border: 4px solid var(--ink);
+  border-radius: 3px 6px 4px 7px;
+}
+
+/* Faixas */
+.tracks { list-style: none; }
+
+.tracks li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 2px solid rgba(230, 204, 174, 0.45);
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  text-align: left;
+  color: var(--text-main);
+}
+
+.tracks span:nth-child(1) { width: 1.2em; color: var(--chalk); }
+.tracks span:nth-child(2) { flex: 1; }
+.tracks span:nth-child(3) { font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--chalk); }
+
+.player { border: 0; border-radius: 12px; margin-top: 9vh; }
+
+/* Ao vivo */
+.live { padding: 0; min-height: 80vh; background-color: var(--ink); overflow: hidden; }
+.live video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; }
+.live div { position: relative; z-index: 2; padding: 10vh 8vw; pointer-events: none; }
+.live h2 { font-size: clamp(3rem, 7vw, 5rem); }
+
+/* Botões de desenho */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--hand);
+  color: var(--ink);
+  background: var(--lamp);
+  border: 4px solid var(--ink);
+  border-radius: 18px 12px 20px 10px / 12px 20px 10px 18px;
+  box-shadow: 0 0 0 3px var(--chalk), 5px 7px 0 3px var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.btn:hover { background: #ffb04a; transform: translate(-1px, -2px); }
+.btn:active { transform: translate(2px, 3px); }
+.btn:focus-visible { outline: 3px solid var(--text-main); outline-offset: 7px; }
+
+.btn-big { padding: 14px 36px; font-size: 1.6rem; }
+
+.btn-audio {
+  position: fixed;
+  right: 26px;
+  bottom: 28px;
+  z-index: 9999;
+  padding: 8px 18px 8px 12px;
+  font-size: 1.15rem;
+  background: var(--chalk);
+}
+
+.btn-audio:hover { background: var(--text-main); }
+.btn-audio svg { width: 30px; height: 36px; }
+.btn-audio .glass { fill: #4b4a34; transition: fill 0.3s; }
+.btn-audio[aria-pressed='true'] .glass { fill: var(--lamp); }
 
 /* Responsividade (Mobile) */
 @media (max-width: 900px) {
-  .row, .row-reverse {
-    flex-direction: column;
-    text-align: center;
-  }
-  .formation-grid {
-    grid-template-columns: 1fr;
-  }
-  h1 { font-size: 3.5rem !important; }
-  h3 { font-size: 2.5rem !important; }
+  .row, .row-reverse { flex-direction: column; gap: 64px; text-align: center; }
+  .col { width: 100%; }
+  .formation-grid { grid-template-columns: 1fr; gap: 72px; }
+  .window { max-width: 300px; }
   p { font-size: 1.1rem; }
-  .section { padding: 8vh 6vw; }
+  .section { padding: 10vh 9vw; }
+  .live { padding: 0; }
+  .toon { -webkit-text-stroke-width: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-audio .glass { transition: none; }
+}
+
+/* Capa animada: noite > a janela acende > a parede aparece > as letras são desenhadas.
+   Sem animação (prefers-reduced-motion), as camadas somadas formam a capa original. */
+.live-cover { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.live-cover img { position: absolute; inset: 0; height: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-cover img { animation: 12s linear infinite both; }
+  .live-cover .lit { animation-name: cover-lit; }
+  .live-cover .wall { animation-name: cover-wall; }
+  .live-cover .ink-title { animation-name: draw-title; }
+  .live-cover .ink-left { animation-name: draw-left; }
+  .live-cover .ink-bottom { animation-name: draw-bottom; }
+  .live-cover .ink-name { animation-name: draw-name; }
+  .live-cover .ink-right { animation-name: draw-right; }
+}
+
+.ink-title { clip-path: inset(0 7.2% 81.5% 6.9%); }
+.ink-left { clip-path: inset(0 93.1% 0 0); }
+.ink-bottom { clip-path: inset(85.1% 36.1% 0 6.9%); }
+.ink-name { clip-path: inset(85.1% 7.2% 0 63.9%); }
+.ink-right { clip-path: inset(0 0 0 92.8%); }
+
+@keyframes cover-lit {
+  0%, 6% { opacity: 0; }
+  8% { opacity: 0.75; }
+  9.5% { opacity: 0.3; }
+  13%, 93% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes cover-wall {
+  0%, 17% { opacity: 0; }
+  30%, 86% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+@keyframes draw-title {
+  0%, 30% { clip-path: inset(0 93.1% 81.5% 6.9%); }
+  48% { clip-path: inset(0 7.2% 81.5% 6.9%); }
+  86% { opacity: 1; }
+  92%, 100% { clip-path: inset(0 7.2% 81.5% 6.9%); opacity: 0; }
+}
+@keyframes draw-left {
+  0%, 46% { clip-path: inset(0 93.1% 100% 0); }
+  53% { clip-path: inset(0 93.1% 0 0); }
+  86% { opacity: 1; }
+  92%, 100% { clip-path: inset(0 93.1% 0 0); opacity: 0; }
+}
+@keyframes draw-bottom {
+  0%, 52% { clip-path: inset(85.1% 93.1% 0 6.9%); }
+  58% { clip-path: inset(85.1% 36.1% 0 6.9%); }
+  86% { opacity: 1; }
+  92%, 100% { clip-path: inset(85.1% 36.1% 0 6.9%); opacity: 0; }
+}
+@keyframes draw-name {
+  0%, 57% { clip-path: inset(85.1% 36.1% 0 63.9%); }
+  66% { clip-path: inset(85.1% 7.2% 0 63.9%); }
+  86% { opacity: 1; }
+  92%, 100% { clip-path: inset(85.1% 7.2% 0 63.9%); opacity: 0; }
+}
+@keyframes draw-right {
+  0%, 65% { clip-path: inset(100% 0 0 92.8%); }
+  71% { clip-path: inset(0 0 0 92.8%); }
+  86% { opacity: 1; }
+  92%, 100% { clip-path: inset(0 0 0 92.8%); opacity: 0; }
 }
